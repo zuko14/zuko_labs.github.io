@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zuko Labs — WhatsApp Lead Automation for Real Estate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ee;
+      --accent: #ff5c1a;
+      --accent2: #ffb347;
+      --grey: #1a1a1a;
+      --grey2: #2a2a2a;
+      --text-muted: #888;
+      --card-bg: #111111;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent2) !important; color: var(--black) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(255,92,26,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,179,71,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,92,26,0.1);
+      border: 1px solid rgba(255,92,26,0.3);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      width: fit-content;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 550px;
+      margin-top: 1.5rem;
+      font-weight: 300;
+      line-height: 1.7;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .stat-item {}
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 1rem 0;
+      background: var(--grey);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+    }
+
+    .marquee-item::before {
+      content: '●';
+      color: var(--accent);
+      font-size: 0.5rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 4rem; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      max-width: 700px;
+    }
+
+    h2 span { color: var(--accent); }
+
+    /* ── HOW IT WORKS ── */
+    .how-it-works { background: var(--grey); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      margin-top: 3rem;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .step-card {
+      background: var(--grey);
+      padding: 2.5rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .step-card:hover { background: var(--grey2); }
+
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(255,92,26,0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { border-color: rgba(255,92,26,0.2); transform: translateY(-4px); }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,92,26,0.1);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── PORTALS ── */
+    .portals { background: var(--grey); }
+
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      margin-top: 3rem;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .portal-card {
+      background: var(--grey);
+      padding: 2rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .portal-card:hover { background: var(--grey2); }
+
+    .portal-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .portal-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .portal-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+    }
+
+    /* ── PRIVACY / TERMS ── */
+    .legal-section {
+      background: var(--grey2);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+
+    .legal-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    .legal-block p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .legal-block ul {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .legal-block ul li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .legal-block ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .contact-info {}
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,92,26,0.1);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+
+    .contact-value a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-value a:hover { color: var(--accent); }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #25D366;
+      color: #000;
+      padding: 1rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      transition: all 0.2s;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .whatsapp-btn:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── FLOATING WHATSAPP ── */
+    .float-wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      z-index: 200;
+      animation: floatIn 1s ease 1s both;
+    }
+
+    .float-wa:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: scale(0); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      section { padding: 4rem 1.5rem; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .legal-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Zuko<span>.</span>Labs</a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portals">Portals</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">🚀 WhatsApp Automation for Real Estate</div>
+  <h1>Never Miss a <em>Real Estate</em> Lead Again</h1>
+  <p class="hero-sub">
+    Zuko Labs captures leads from all major Indian property portals,
+    qualifies them with AI, and alerts you only when someone is ready to buy.
+  </p>
+  <div class="hero-actions">
+    <a href="https://wa.me/919493386498" class="btn-primary" target="_blank">
+      💬 WhatsApp Us
+    </a>
+    <a href="#how" class="btn-secondary">See How It Works →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">2<span>min</span></div>
+      <div class="stat-label">Response Time</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>+</span></div>
+      <div class="stat-label">Leads Per Day</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Portals Connected</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">₹0</div>
+      <div class="stat-label">Monthly Cost</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">99acres Integration</span>
+    <span class="marquee-item">MagicBricks Integration</span>
+    <span class="marquee-item">Housing.com Integration</span>
+    <span class="marquee-item">CommonFloor Integration</span>
+    <span class="marquee-item">WhatsApp Automation</span>
+    <span class="marquee-item">AI Lead Scoring</span>
+    <span class="marquee-item">Google Sheets Sync</span>
+    <span class="marquee-item">Hot Lead Alerts</span>
+    <span class="marquee-item">Drip Campaigns</span>
+    <span class="marquee-item">99acres Integration</span>
+    <span class="marquee-item">MagicBricks Integration</span>
+    <span class="marquee-item">Housing.com Integration</span>
+    <span class="marquee-item">CommonFloor Integration</span>
+    <span class="marquee-item">WhatsApp Automation</span>
+    <span class="marquee-item">AI Lead Scoring</span>
+    <span class="marquee-item">Google Sheets Sync</span>
+    <span class="marquee-item">Hot Lead Alerts</span>
+    <span class="marquee-item">Drip Campaigns</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <div class="section-tag">Process</div>
+  <h2>From Lead to <span>Deal</span> in Minutes</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🏠</div>
+      <div class="step-title">Lead Enquires on Portal</div>
+      <div class="step-desc">Customer fills enquiry form on 99acres, MagicBricks, Housing.com or CommonFloor. Their details arrive at your system instantly.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">Instant WhatsApp Response</div>
+      <div class="step-desc">Within 2 minutes the lead receives a personalised WhatsApp message using their name and the exact property they enquired about.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🤖</div>
+      <div class="step-title">AI Qualifies the Lead</div>
+      <div class="step-desc">When the lead replies our AI reads their message and extracts timeline, budget, intent and urgency automatically. No human needed.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">🔥</div>
+      <div class="step-title">Agent Gets Hot Lead Alert</div>
+      <div class="step-desc">Only serious buyers trigger an alert. You get their name, phone, budget and intent on WhatsApp. A calendar call is scheduled automatically.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">05</div>
+      <div class="step-icon">📊</div>
+      <div class="step-title">Everything in Google Sheets</div>
+      <div class="step-desc">Every lead appears in a live Google Sheet with score, status and full details. No CRM needed. Open it on your phone anytime.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">06</div>
+      <div class="step-icon">📅</div>
+      <div class="step-title">Cold Leads Nurtured Automatically</div>
+      <div class="step-desc">Not-ready buyers receive value messages over 30 days — market reports, listings, price trends. Many convert to hot leads later.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What We Build</div>
+  <h2>Automation Services for <span>Real Estate</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-title">WhatsApp Lead Bot</div>
+      <div class="service-desc">Fully automated WhatsApp bot that responds to leads within 2 minutes, qualifies them with AI and routes hot leads to your agent instantly.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">AI Lead Scoring</div>
+      <div class="service-desc">Every lead gets a score from 0 to 100. Hot, Warm and Cold classification so your agent only calls people who are ready to buy.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔗</div>
+      <div class="service-title">Portal Integration</div>
+      <div class="service-desc">Connect all four major Indian property portals — 99acres, MagicBricks, Housing.com and CommonFloor — to one automated system.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <div class="service-title">Google Sheets Dashboard</div>
+      <div class="service-desc">Live lead dashboard in Google Sheets. See every lead, their score, status and conversation history. No complicated software needed.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗓️</div>
+      <div class="service-title">Auto Calendar Scheduling</div>
+      <div class="service-desc">Hot leads automatically create calendar events for your agent with full lead details in the notes. Never forget to follow up.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💌</div>
+      <div class="service-title">30-Day Drip Campaign</div>
+      <div class="service-desc">Cold leads receive automated value messages over 30 days. Market reports, new listings and price trends keep your brand top of mind.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTALS -->
+<section class="portals" id="portals">
+  <div class="section-tag">Integrations</div>
+  <h2>Connected to All <span>4 Major Portals</span></h2>
+  <div class="portals-grid">
+    <div class="portal-card">
+      <div class="portal-dot"></div>
+      <div class="portal-name">99acres</div>
+      <div class="portal-desc">India's largest property portal</div>
+    </div>
+    <div class="portal-card">
+      <div class="portal-dot"></div>
+      <div class="portal-name">MagicBricks</div>
+      <div class="portal-desc">Premium real estate listings</div>
+    </div>
+    <div class="portal-card">
+      <div class="portal-dot"></div>
+      <div class="portal-name">Housing.com</div>
+      <div class="portal-desc">Verified property listings</div>
+    </div>
+    <div class="portal-card">
+      <div class="portal-dot"></div>
+      <div class="portal-name">CommonFloor</div>
+      <div class="portal-desc">Apartment and community portal</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY & TERMS -->
+<section class="legal-section" id="privacy">
+  <div class="section-tag">Legal</div>
+  <h2>Privacy Policy & <span>Terms of Service</span></h2>
+  <div class="legal-grid">
+    <div class="legal-block">
+      <h3>Privacy Policy</h3>
+      <p>Last updated: March 2026</p>
+      <p>Zuko Labs ("we", "us", "our") operates WhatsApp automation services for real estate businesses. This policy explains how we handle personal data.</p>
+      <p><strong style="color:var(--white)">Data We Collect:</strong></p>
+      <ul>
+        <li>Name and phone number from property portal enquiries</li>
+        <li>WhatsApp message content for lead qualification</li>
+        <li>Property preferences, budget and timeline</li>
+        <li>Interaction history with our automated system</li>
+      </ul>
+      <p><strong style="color:var(--white)">How We Use Your Data:</strong></p>
+      <ul>
+        <li>To send relevant property information via WhatsApp</li>
+        <li>To qualify and score your buying intent</li>
+        <li>To connect you with the right real estate agent</li>
+        <li>To send follow up messages about properties</li>
+      </ul>
+      <p><strong style="color:var(--white)">Opt Out:</strong></p>
+      <p>Reply STOP to any WhatsApp message at any time to opt out. We will immediately stop all communications and delete your data from our active system.</p>
+      <p><strong style="color:var(--white)">Data Storage:</strong></p>
+      <p>Data is stored securely in encrypted databases. We do not sell your data to third parties. Data is retained for 90 days after last interaction unless deletion is requested.</p>
+      <p>Contact us at <a href="mailto:chaitanyakumar1403@gmail.com" style="color:var(--accent)">chaitanyakumar1403@gmail.com</a> for any privacy concerns.</p>
+    </div>
+    <div class="legal-block">
+      <h3>Terms of Service</h3>
+      <p>Last updated: March 2026</p>
+      <p>By interacting with our WhatsApp automation system you agree to these terms.</p>
+      <p><strong style="color:var(--white)">Service Description:</strong></p>
+      <ul>
+        <li>We provide automated WhatsApp messaging for real estate lead qualification</li>
+        <li>Messages are sent on behalf of registered real estate businesses</li>
+        <li>Our AI system analyses responses to qualify buying intent</li>
+        <li>Qualified leads are shared with the relevant real estate agent</li>
+      </ul>
+      <p><strong style="color:var(--white)">User Responsibilities:</strong></p>
+      <ul>
+        <li>Provide accurate information when enquiring about properties</li>
+        <li>Reply STOP to opt out of communications at any time</li>
+        <li>Do not misuse the system with false enquiries</li>
+      </ul>
+      <p><strong style="color:var(--white)">Limitations:</strong></p>
+      <ul>
+        <li>We are an automation service not a real estate agency</li>
+        <li>Property availability and pricing is managed by the agent</li>
+        <li>We are not responsible for property transaction outcomes</li>
+      </ul>
+      <p><strong style="color:var(--white)">WhatsApp Compliance:</strong></p>
+      <p>All messaging complies with WhatsApp Business Policy. We only message users who have submitted enquiries on registered property portals. We follow DND regulations and Indian telecommunications guidelines.</p>
+      <p>Contact us at <a href="mailto:chaitanyakumar1403@gmail.com" style="color:var(--accent)">chaitanyakumar1403@gmail.com</a> for any queries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2>Let's Automate Your <span>Lead Flow</span></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">👤</div>
+        <div>
+          <div class="contact-label">Developer</div>
+          <div class="contact-value">Chaitanya Kumar</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <a href="mailto:chaitanyakumar1403@gmail.com">chaitanyakumar1403@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value">
+            <a href="tel:+919493386498">+91 94933 86498</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Service Area</div>
+          <div class="contact-value">Pan India — Remote Setup</div>
+        </div>
+      </div>
+      <a href="https://wa.me/919493386498?text=Hi%20Chaitanya%2C%20I%20want%20to%20automate%20my%20real%20estate%20leads" class="whatsapp-btn" target="_blank">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+    <div>
+      <div style="background:var(--card-bg);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:2rem;">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;margin-bottom:1.5rem;">What You Get</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--accent);font-size:1rem;margin-top:2px;">✓</span>
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;margin-bottom:0.2rem;">Full System Setup</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">WhatsApp bot, AI scoring, portal connections, Google Sheets dashboard</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--accent);font-size:1rem;margin-top:2px;">✓</span>
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;margin-bottom:0.2rem;">All 4 Portals Connected</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">99acres, MagicBricks, Housing.com, CommonFloor</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--accent);font-size:1rem;margin-top:2px;">✓</span>
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;margin-bottom:0.2rem;">Runs on Free Infrastructure</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">₹0/month running cost to start</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--accent);font-size:1rem;margin-top:2px;">✓</span>
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;margin-bottom:0.2rem;">1 Month Support</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">Full support during setup and first month of operation</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <span style="color:var(--accent);font-size:1rem;margin-top:2px;">✓</span>
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;margin-bottom:0.2rem;">24/7 Automated Operation</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);">System runs independently without any manual work</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Zuko<span>.</span>Labs</div>
+  <div class="footer-copy">© 2026 Zuko Labs. Built by Chaitanya Kumar. All rights reserved.</div>
+  <div style="font-size:0.8rem;color:var(--text-muted);">
+    <a href="#privacy" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a>
+    &nbsp;·&nbsp;
+    <a href="#privacy" style="color:var(--text-muted);text-decoration:none;">Terms of Service</a>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919493386498" class="float-wa" target="_blank" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
